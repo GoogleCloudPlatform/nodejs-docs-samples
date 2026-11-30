@@ -27,8 +27,8 @@ function main(
   // Creates the AlbumsByAlbumTitle secondary index on Albums(AlbumTitle).
   // Precondition: the Albums table must exist, and AlbumsByAlbumTitle must not
   // already exist. `operation.promise()` waits until index backfill completes.
-  // Recovery: FAILED_PRECONDITION (code 9) or ALREADY_EXISTS (code 6) -> verify
-  // that Albums exists and AlbumsByAlbumTitle does not.
+  // Recovery: FAILED_PRECONDITION (code 9) -> AlbumsByAlbumTitle already
+  // exists; NOT_FOUND (code 5) -> create the Albums table first.
 
   /**
    * TODO(developer): Uncomment these variables before running the sample.

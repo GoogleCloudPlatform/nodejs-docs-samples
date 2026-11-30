@@ -28,8 +28,7 @@ function main(
   // AlbumsByAlbumTitle secondary index.
   // Precondition: the AlbumsByAlbumTitle index must exist on Albums (run
   // `index-create.js` first).
-  // Recovery: INVALID_ARGUMENT (code 3) or NOT_FOUND (code 5) -> create the
-  // AlbumsByAlbumTitle index first.
+  // Recovery: NOT_FOUND (code 5) -> create the AlbumsByAlbumTitle index first.
 
   /**
    * TODO(developer): Uncomment these variables before running the sample.

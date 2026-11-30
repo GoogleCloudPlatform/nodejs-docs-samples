@@ -89,8 +89,8 @@ async function addColumn(instanceId, databaseId, projectId) {
   // Adds a nullable MarketingBudget INT64 column to the Albums table.
   // Precondition: the Albums table must exist and must not already define
   // MarketingBudget.
-  // Recovery: FAILED_PRECONDITION (code 9) or INVALID_ARGUMENT (code 3) ->
-  // verify that Albums exists and MarketingBudget has not already been added.
+  // Recovery: FAILED_PRECONDITION (code 9) -> MarketingBudget already exists;
+  // NOT_FOUND (code 5) -> create the Albums table first.
 
   /**
    * TODO(developer): Uncomment the following lines before running the sample.

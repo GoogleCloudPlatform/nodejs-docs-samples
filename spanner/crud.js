@@ -22,9 +22,9 @@ async function updateData(instanceId, databaseId, projectId) {
   // Updates MarketingBudget for Albums keys (1, 1) and (2, 2) using mutations.
   // Precondition: the MarketingBudget column (see addColumn) and rows (1, 1)
   // and (2, 2) must already exist in Albums.
-  // Recovery: NOT_FOUND (code 5) -> insert target rows first or use
-  // `albumsTable.upsert(...)`; INVALID_ARGUMENT (code 3) -> add MarketingBudget
-  // first.
+  // Recovery: NOT_FOUND (code 5) -> a target row or the MarketingBudget column
+  // is missing: insert the rows first (or use `albumsTable.upsert(...)`), or
+  // run addColumn.
 
   // Imports the Google Cloud client library
   const {Spanner} = require('@google-cloud/spanner');

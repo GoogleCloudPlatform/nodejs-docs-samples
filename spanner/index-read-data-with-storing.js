@@ -28,8 +28,8 @@ async function main(
   // AlbumsByAlbumTitle2 storing index without joining the base Albums table.
   // Precondition: the AlbumsByAlbumTitle2 index with `STORING
   // (MarketingBudget)` must exist (run `index-create-storing.js` first).
-  // Recovery: INVALID_ARGUMENT (code 3) or NOT_FOUND (code 5) -> create the
-  // AlbumsByAlbumTitle2 storing index first.
+  // Recovery: NOT_FOUND (code 5) -> create the AlbumsByAlbumTitle2 storing
+  // index first.
 
   /**
    * TODO(developer): Uncomment these variables before running the sample.

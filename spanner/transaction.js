@@ -20,8 +20,8 @@ async function readOnlyTransaction(instanceId, databaseId, projectId) {
   // consistent snapshot timestamp using `database.getSnapshot()`.
   // Precondition: the Albums table must exist. Always call `transaction.end()`
   // when done with a multi-use snapshot and `await database.close()` on exit.
-  // Recovery: NOT_FOUND (code 5) -> verify that the database and Albums table
-  // exist.
+  // Recovery: NOT_FOUND (code 5) -> verify that the database exists;
+  // INVALID_ARGUMENT (code 3) -> create the Albums table first.
 
   // Imports the Google Cloud client library
   const {Spanner} = require('@google-cloud/spanner');

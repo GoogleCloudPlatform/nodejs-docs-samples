@@ -285,7 +285,7 @@ async function writeUsingDml(instanceId, databaseId, projectId) {
   // not already exist. `runTransactionAsync` re-runs the callback when Spanner
   // aborts the transaction (ABORTED), so the callback can run more than once.
   // Recovery: ALREADY_EXISTS (code 6) -> one or more SingerId keys exist;
-  // NOT_FOUND (code 5) -> create the Singers table first.
+  // INVALID_ARGUMENT (code 3) -> create the Singers table first.
 
   // Imports the Google Cloud client library
   const {Spanner} = require('@google-cloud/spanner');
@@ -335,8 +335,8 @@ async function queryDataWithParameter(instanceId, databaseId, projectId) {
   // Precondition: the Singers table must exist. Binding `@lastName` via
   // `params` prevents SQL injection and lets Spanner cache the query plan
   // (also pass `types: {lastName: 'string'}` if the value could be `null`).
-  // Recovery: INVALID_ARGUMENT (code 3) or NOT_FOUND (code 5) -> verify that
-  // Singers exists and parameter types match column types.
+  // Recovery: INVALID_ARGUMENT (code 3) -> verify that Singers exists and
+  // parameter types match column types.
 
   // Imports the Google Cloud client library
   const {Spanner} = require('@google-cloud/spanner');

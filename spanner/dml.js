@@ -308,20 +308,15 @@ async function writeUsingDml(instanceId, databaseId, projectId) {
 
   try {
     await database.runTransactionAsync(async transaction => {
-      try {
-        const [rowCount] = await transaction.runUpdate({
-          sql: `INSERT Singers (SingerId, FirstName, LastName) VALUES
-          (12, 'Melissa', 'Garcia'),
-          (13, 'Russell', 'Morales'),
-          (14, 'Jacqueline', 'Long'),
-          (15, 'Dylan', 'Shaw')`,
-        });
-        console.log(`${rowCount} records inserted.`);
-        await transaction.commit();
-      } catch (err) {
-        await transaction.rollback();
-        throw err;
-      }
+      const [rowCount] = await transaction.runUpdate({
+        sql: `INSERT Singers (SingerId, FirstName, LastName) VALUES
+        (12, 'Melissa', 'Garcia'),
+        (13, 'Russell', 'Morales'),
+        (14, 'Jacqueline', 'Long'),
+        (15, 'Dylan', 'Shaw')`,
+      });
+      console.log(`${rowCount} records inserted.`);
+      await transaction.commit();
     });
   } catch (err) {
     console.error('ERROR:', err);
@@ -423,72 +418,70 @@ async function writeWithTransactionUsingDml(instanceId, databaseId, projectId) {
 
   try {
     await database.runTransactionAsync(async transaction => {
-      try {
-        const queryOne = `SELECT MarketingBudget FROM Albums
-          WHERE SingerId = 2 AND AlbumId = 2`;
-        const queryTwo = `SELECT MarketingBudget FROM Albums
-          WHERE SingerId = 1 AND AlbumId = 1`;
+      const queryOne = `SELECT MarketingBudget FROM Albums
+        WHERE SingerId = 2 AND AlbumId = 2`;
+      const queryTwo = `SELECT MarketingBudget FROM Albums
+        WHERE SingerId = 1 AND AlbumId = 1`;
 
-        // Reads the second album's budget
-        const [resultsOne] = await transaction.run(queryOne);
-        const rowsOne = resultsOne.map(row => row.toJSON());
-        if (rowsOne.length === 0) {
-          throw new Error('Album (SingerId=2, AlbumId=2) was not found.');
-        }
-        let secondBudget = rowsOne[0].MarketingBudget ?? 0;
-        console.log(`The second album's marketing budget: ${secondBudget}`);
-
-        // Ensures the second album's budget covers the transfer
-        if (secondBudget < transferAmount) {
-          throw new Error(
-            `The second album's budget (${secondBudget}) is less than the ` +
-              `transfer amount (${transferAmount}).`
-          );
-        }
-
-        // Reads the first album's budget
-        const [resultsTwo] = await transaction.run(queryTwo);
-        const rowsTwo = resultsTwo.map(row => row.toJSON());
-        if (rowsTwo.length === 0) {
-          throw new Error('Album (SingerId=1, AlbumId=1) was not found.');
-        }
-        let firstBudget = rowsTwo[0].MarketingBudget ?? 0;
-        console.log(`The first album's marketing budget: ${firstBudget}`);
-
-        // Transfers the budgets between the albums
-        console.log(firstBudget, secondBudget);
-        firstBudget += transferAmount;
-        secondBudget -= transferAmount;
-        console.log(firstBudget, secondBudget);
-
-        // Updates both rows atomically inside the same transaction
-        await transaction.runUpdate({
-          sql: `UPDATE Albums SET MarketingBudget = @Budget
-                WHERE SingerId = 1 and AlbumId = 1`,
-          params: {
-            Budget: firstBudget,
-          },
-        });
-
-        await transaction.runUpdate({
-          sql: `UPDATE Albums SET MarketingBudget = @Budget
-                WHERE SingerId = 2 and AlbumId = 2`,
-          params: {
-            Budget: secondBudget,
-          },
-        });
-
-        // Commits the transaction
-        await transaction.commit();
-
-        console.log(
-          'Successfully executed read-write transaction using DML to ' +
-            `transfer ${transferAmount} from Album 2 to Album 1.`
-        );
-      } catch (err) {
-        await transaction.rollback();
-        throw err;
+      // Reads the second album's budget
+      const [resultsOne] = await transaction.run(queryOne);
+      const rowsOne = resultsOne.map(row => row.toJSON());
+      if (rowsOne.length === 0) {
+        transaction.end();
+        throw new Error('Album (SingerId=2, AlbumId=2) was not found.');
       }
+      let secondBudget = rowsOne[0].MarketingBudget ?? 0;
+      console.log(`The second album's marketing budget: ${secondBudget}`);
+
+      // Ensures the second album's budget covers the transfer
+      if (secondBudget < transferAmount) {
+        transaction.end();
+        throw new Error(
+          `The second album's budget (${secondBudget}) is less than the ` +
+            `transfer amount (${transferAmount}).`
+        );
+      }
+
+      // Reads the first album's budget
+      const [resultsTwo] = await transaction.run(queryTwo);
+      const rowsTwo = resultsTwo.map(row => row.toJSON());
+      if (rowsTwo.length === 0) {
+        transaction.end();
+        throw new Error('Album (SingerId=1, AlbumId=1) was not found.');
+      }
+      let firstBudget = rowsTwo[0].MarketingBudget ?? 0;
+      console.log(`The first album's marketing budget: ${firstBudget}`);
+
+      // Transfers the budgets between the albums
+      console.log(firstBudget, secondBudget);
+      firstBudget += transferAmount;
+      secondBudget -= transferAmount;
+      console.log(firstBudget, secondBudget);
+
+      // Updates both rows atomically inside the same transaction
+      await transaction.runUpdate({
+        sql: `UPDATE Albums SET MarketingBudget = @Budget
+              WHERE SingerId = 1 and AlbumId = 1`,
+        params: {
+          Budget: firstBudget,
+        },
+      });
+
+      await transaction.runUpdate({
+        sql: `UPDATE Albums SET MarketingBudget = @Budget
+              WHERE SingerId = 2 and AlbumId = 2`,
+        params: {
+          Budget: secondBudget,
+        },
+      });
+
+      // Commits the transaction (explicit commit is required by the SDK)
+      await transaction.commit();
+
+      console.log(
+        'Successfully executed read-write transaction using DML to ' +
+          `transfer ${transferAmount} from Album 2 to Album 1.`
+      );
     });
   } catch (err) {
     console.error('ERROR:', err);

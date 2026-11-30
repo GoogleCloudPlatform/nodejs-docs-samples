@@ -18,7 +18,7 @@
 
 'use strict';
 
-async function main(
+function main(
   instanceId = 'my-instance',
   databaseId = 'my-database',
   projectId = 'my-project-id'
@@ -73,7 +73,7 @@ async function main(
       spanner.close();
     }
   }
-  await createIndex();
+  createIndex();
   // [END spanner_create_index]
 }
 

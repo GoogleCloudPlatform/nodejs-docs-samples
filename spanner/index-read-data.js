@@ -18,7 +18,7 @@
 
 'use strict';
 
-async function main(
+function main(
   instanceId = 'my-instance',
   databaseId = 'my-database',
   projectId = 'my-project-id'
@@ -77,7 +77,7 @@ async function main(
       await database.close();
     }
   }
-  await readDataWithIndex();
+  readDataWithIndex();
   // [END spanner_read_data_with_index]
 }
 

@@ -282,8 +282,8 @@ async function writeUsingDml(instanceId, databaseId, projectId) {
   // [START spanner_dml_getting_started_insert]
   // Inserts four Singers rows inside a read-write transaction using DML.
   // Precondition: the Singers table must exist, and SingerId keys 12..15 must
-  // not already exist. `runTransactionAsync` automatically retries on ABORTED,
-  // so keep the transaction callback idempotent and free of side effects.
+  // not already exist. `runTransactionAsync` re-runs the callback when Spanner
+  // aborts the transaction (ABORTED), so the callback can run more than once.
   // Recovery: ALREADY_EXISTS (code 6) -> one or more SingerId keys exist;
   // NOT_FOUND (code 5) -> create the Singers table first.
 
@@ -427,7 +427,6 @@ async function writeWithTransactionUsingDml(instanceId, databaseId, projectId) {
       const [resultsOne] = await transaction.run(queryOne);
       const rowsOne = resultsOne.map(row => row.toJSON());
       if (rowsOne.length === 0) {
-        transaction.end();
         throw new Error('Album (SingerId=2, AlbumId=2) was not found.');
       }
       let secondBudget = rowsOne[0].MarketingBudget ?? 0;
@@ -435,7 +434,6 @@ async function writeWithTransactionUsingDml(instanceId, databaseId, projectId) {
 
       // Ensures the second album's budget covers the transfer
       if (secondBudget < transferAmount) {
-        transaction.end();
         throw new Error(
           `The second album's budget (${secondBudget}) is less than the ` +
             `transfer amount (${transferAmount}).`
@@ -446,7 +444,6 @@ async function writeWithTransactionUsingDml(instanceId, databaseId, projectId) {
       const [resultsTwo] = await transaction.run(queryTwo);
       const rowsTwo = resultsTwo.map(row => row.toJSON());
       if (rowsTwo.length === 0) {
-        transaction.end();
         throw new Error('Album (SingerId=1, AlbumId=1) was not found.');
       }
       let firstBudget = rowsTwo[0].MarketingBudget ?? 0;

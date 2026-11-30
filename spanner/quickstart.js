@@ -33,7 +33,8 @@ const GRPC_NOT_FOUND = 5;
  * @returns {Promise<void>} Resolves after printing rows and closing the client.
  */
 async function quickstart(projectId, instanceId, databaseId) {
-  // Pass projectId explicitly when provided; falls back to ambient credentials.
+  // Uses projectId when provided; otherwise the client library resolves the
+  // project ID from the environment.
   const spanner = new Spanner(projectId ? {projectId} : {});
   const instance = spanner.instance(instanceId);
   const database = instance.database(databaseId);

@@ -31,7 +31,11 @@ async function detectFaces(fileName) {
   const faces = result.faceAnnotations;
   console.log('Faces:');
   faces.forEach((face, i) => {
-    console.log(`  Face #${i + 1}:`);
+    console.log('  Face #' + (i + 1) + ':');
+    console.log('    Confidence: ' + face.detectionConfidence);
+    console.log('    Roll Angle: ' + face.rollAngle);
+    console.log('    Pan Angle: ' + face.panAngle);
+    console.log('    Tilt Angle: ' + face.tiltAngle);
   });
   // [END vision_face_detection]
 }
@@ -55,7 +59,11 @@ async function detectFacesGCS(bucketName, fileName) {
   const faces = result.faceAnnotations;
   console.log('Faces:');
   faces.forEach((face, i) => {
-    console.log(`  Face #${i + 1}:`);
+    console.log('  Face #' + (i + 1) + ':');
+    console.log('    Confidence: ' + face.detectionConfidence);
+    console.log('    Roll Angle: ' + face.rollAngle);
+    console.log('    Pan Angle: ' + face.panAngle);
+    console.log('    Tilt Angle: ' + face.tiltAngle);
   });
   // [END vision_face_detection_gcs]
 }

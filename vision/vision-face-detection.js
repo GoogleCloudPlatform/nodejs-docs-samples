@@ -38,10 +38,6 @@ function main(fileName) {
     console.log('Faces:');
     faces.forEach((face, i) => {
       console.log(`  Face #${i + 1}:`);
-      console.log(`    Joy: ${face.joyLikelihood}`);
-      console.log(`    Anger: ${face.angerLikelihood}`);
-      console.log(`    Sorrow: ${face.sorrowLikelihood}`);
-      console.log(`    Surprise: ${face.surpriseLikelihood}`);
     });
   }
   detectFaces();

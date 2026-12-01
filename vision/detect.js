@@ -32,10 +32,6 @@ async function detectFaces(fileName) {
   console.log('Faces:');
   faces.forEach((face, i) => {
     console.log(`  Face #${i + 1}:`);
-    console.log(`    Joy: ${face.joyLikelihood}`);
-    console.log(`    Anger: ${face.angerLikelihood}`);
-    console.log(`    Sorrow: ${face.sorrowLikelihood}`);
-    console.log(`    Surprise: ${face.surpriseLikelihood}`);
   });
   // [END vision_face_detection]
 }
@@ -60,10 +56,6 @@ async function detectFacesGCS(bucketName, fileName) {
   console.log('Faces:');
   faces.forEach((face, i) => {
     console.log(`  Face #${i + 1}:`);
-    console.log(`    Joy: ${face.joyLikelihood}`);
-    console.log(`    Anger: ${face.angerLikelihood}`);
-    console.log(`    Sorrow: ${face.sorrowLikelihood}`);
-    console.log(`    Surprise: ${face.surpriseLikelihood}`);
   });
   // [END vision_face_detection_gcs]
 }

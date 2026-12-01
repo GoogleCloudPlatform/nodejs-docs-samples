@@ -37,7 +37,11 @@ function main(fileName) {
     const faces = result.faceAnnotations;
     console.log('Faces:');
     faces.forEach((face, i) => {
-      console.log(`  Face #${i + 1}:`);
+      console.log('  Face #' + (i + 1) + ':');
+      console.log('    Confidence: ' + face.detectionConfidence);
+      console.log('    Roll Angle: ' + face.rollAngle);
+      console.log('    Pan Angle: ' + face.panAngle);
+      console.log('    Tilt Angle: ' + face.tiltAngle);
     });
   }
   detectFaces();

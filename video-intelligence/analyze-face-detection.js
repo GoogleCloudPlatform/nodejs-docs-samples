@@ -70,7 +70,7 @@ function main(path = 'YOUR_LOCAL_FILE') {
         const [firstTimestapedObject] = timestampedObjects;
 
         for (const {name} of firstTimestapedObject.attributes) {
-          // Attributes include 'glasses', 'headwear', 'smiling'.
+          // Attributes include 'glasses', 'headwear', 'direction of gaze'.
           console.log(`\tAttribute: ${name}; `);
         }
       }

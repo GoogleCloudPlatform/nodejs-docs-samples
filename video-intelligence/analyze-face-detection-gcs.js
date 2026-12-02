@@ -67,7 +67,7 @@ function main(gcsUri = 'YOUR_STORAGE_URI') {
         const [firstTimestapedObject] = timestampedObjects;
 
         for (const {name} of firstTimestapedObject.attributes) {
-          // Attributes include 'glasses', 'headwear', 'smiling'.
+          // Attributes include 'glasses', 'headwear', 'frontal_gaze', 'eyes_visible', 'mouth_open'.
           console.log(`\tAttribute: ${name}; `);
         }
       }

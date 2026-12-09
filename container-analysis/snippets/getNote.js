@@ -22,7 +22,6 @@ async function main(
   projectId = 'your-project-id', // Your GCP Project ID
   noteId = 'my-note-id' // Id of the note
 ) {
-  // [START containeranalysis_get_note]
   /**
    * TODO(developer): Uncomment these variables before running the sample
    */
@@ -39,7 +38,6 @@ async function main(
   const [note] = await client.getGrafeasClient().getNote({name: formattedName});
 
   console.log(`Note name: ${note.name}`);
-  // [END containeranalysis_get_note]
 }
 
 main(...process.argv.slice(2));

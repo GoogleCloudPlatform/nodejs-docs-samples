@@ -16,7 +16,6 @@
 
 async function main(text) {
   async function classifyTextOfText() {
-    // [START language_classify_text]
     // Imports the Google Cloud client library
     const language = require('@google-cloud/language').v2;
 
@@ -40,7 +39,6 @@ async function main(text) {
     classification.categories.forEach(category => {
       console.log(`Name: ${category.name}, Confidence: ${category.confidence}`);
     });
-    // [END language_classify_text]
   }
   await classifyTextOfText();
 }

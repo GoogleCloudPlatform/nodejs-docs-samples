@@ -22,7 +22,6 @@ async function main(
   projectId = 'your-project-id', // Your GCP Project Id
   noteId = 'my-note-id' // Id of the note
 ) {
-  // [START containeranalysis_delete_note]
   /**
    * TODO(developer): Uncomment these variables before running the sample
    */
@@ -39,7 +38,6 @@ async function main(
   // Delete the note
   await client.getGrafeasClient().deleteNote({name: formattedName});
   console.log(`Note ${formattedName} deleted.`);
-  // [END containeranalysis_delete_note]
 }
 
 main(...process.argv.slice(2));

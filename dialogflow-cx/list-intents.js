@@ -15,7 +15,6 @@
 'use strict';
 
 async function main(projectId, location, agentId) {
-  // [START dialogflow_cx_list_intents]
   /**
    * TODO(developer): Uncomment these variables before running the sample.
    */
@@ -50,7 +49,6 @@ async function main(projectId, location, agentId) {
   }
 
   listIntents();
-  // [END dialogflow_cx_list_intents]
 }
 
 main(...process.argv.slice(2));

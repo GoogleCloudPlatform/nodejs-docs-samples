@@ -32,10 +32,9 @@ async function detectFaces(fileName) {
   console.log('Faces:');
   faces.forEach((face, i) => {
     console.log('  Face #' + (i + 1) + ':');
-    console.log('    Confidence: ' + face.detectionConfidence);
-    console.log('    Roll Angle: ' + face.rollAngle);
-    console.log('    Pan Angle: ' + face.panAngle);
-    console.log('    Tilt Angle: ' + face.tiltAngle);
+    console.log('    Headwear: ' + face.headwearLikelihood);
+    console.log('    Blurred: ' + face.blurredLikelihood);
+    console.log('    Underexposed: ' + face.underExposedLikelihood);
   });
   // [END vision_face_detection]
 }
@@ -60,10 +59,9 @@ async function detectFacesGCS(bucketName, fileName) {
   console.log('Faces:');
   faces.forEach((face, i) => {
     console.log('  Face #' + (i + 1) + ':');
-    console.log('    Confidence: ' + face.detectionConfidence);
-    console.log('    Roll Angle: ' + face.rollAngle);
-    console.log('    Pan Angle: ' + face.panAngle);
-    console.log('    Tilt Angle: ' + face.tiltAngle);
+    console.log('    Headwear: ' + face.headwearLikelihood);
+    console.log('    Blurred: ' + face.blurredLikelihood);
+    console.log('    Underexposed: ' + face.underExposedLikelihood);
   });
   // [END vision_face_detection_gcs]
 }

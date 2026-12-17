@@ -37,11 +37,10 @@ function main(fileName) {
     const faces = result.faceAnnotations;
     console.log('Faces:');
     faces.forEach((face, i) => {
-      console.log(`  Face #${i + 1}:`);
-      console.log(`    Joy: ${face.joyLikelihood}`);
-      console.log(`    Anger: ${face.angerLikelihood}`);
-      console.log(`    Sorrow: ${face.sorrowLikelihood}`);
-      console.log(`    Surprise: ${face.surpriseLikelihood}`);
+      console.log('  Face #' + (i + 1) + ':');
+      console.log('    Headwear: ' + face.headwearLikelihood);
+      console.log('    Blurred: ' + face.blurredLikelihood);
+      console.log('    Underexposed: ' + face.underExposedLikelihood);
     });
   }
   detectFaces();

@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
         with:
           repository: GoogleCloudPlatform/cloud-samples-tools
-          ref: v0.3.2
+          ref: 2780074f5997df40e74297bb156cf7db3b5dbcd1 # v0.5.1
           path: cloud-samples-tools
       - name: Create `bin` directory for cloud-samples-tools binaries
         run: mkdir bin

@@ -25,7 +25,7 @@ Here are the default values to be used if a `ci-setup.json` file is not present,
 }
 ```
 
-These are defined in the [`nodejs-prod.jsonc`](nodejs-prod.jsonc) config file.
+These are defined in the [`nodejs.jsonc`](nodejs.jsonc) config file.
 
 ### Environment variables
 
